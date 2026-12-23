@@ -1,0 +1,18 @@
+services:
+  backend:
+    build: ./Backend
+    environment:
+      DATABASE_URL: sqlite:////data/jobs.db
+      USE_MOCK_DATA: ${USE_MOCK_DATA:-0}
+    volumes:
+      - job-data:/data
+
+  frontend:
+    build: ./Frontend
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  job-data:

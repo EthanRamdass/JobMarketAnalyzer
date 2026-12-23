@@ -1,0 +1,8 @@
+[
+  {"id": "1", "company": "Example Bank", "title": "Software Engineer Intern", "location": "New York, NY", "description": "Made-up listing. Help build internal trading tools in Java and Python, with data stored in SQL."},
+  {"id": "2", "company": "Example Data Co", "title": "Software Engineer, Backend", "location": "New York, NY", "description": "Made-up listing. Work on REST services in Python, deployed with Docker on AWS."},
+  {"id": "3", "company": "Example Markets", "title": "Software Engineer, Low Latency", "location": "New York, NY", "description": "Made-up listing. Write fast C++ on Linux for market data systems."},
+  {"id": "4", "company": "Example Shop", "title": "Frontend Software Engineer", "location": "Remote", "description": "Made-up listing. Build web pages with React and TypeScript."},
+  {"id": "5", "company": "Example Health", "title": "Data Analyst Intern", "location": "New York, NY", "description": "Made-up listing. Write SQL and Python reports."},
+  {"id": "6", "company": "Example Cloud", "title": "Software Engineering Intern", "location": "San Francisco, CA", "description": "Made-up listing. Improve Kubernetes tooling written in Python."}
+]
