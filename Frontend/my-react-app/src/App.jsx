@@ -2,6 +2,17 @@ import React, { useEffect, useState } from "react";
 import { getJobs, fetchJobs } from "./api";
 import "./index.css";
 
+function describeScrape(result) {
+  if (result.source === "mock") {
+    return "No company feed could be used, so these are made-up sample jobs, not real listings.";
+  }
+  let msg = `Found ${result.found} matching jobs (${result.inserted} new, ${result.updated} already saved).`;
+  if (result.failed_companies.length > 0) {
+    msg += ` Could not reach: ${result.failed_companies.join(", ")}.`;
+  }
+  return msg;
+}
+
 function App() {
   const [jobs, setJobs] = useState([]);
   const [query, setQuery] = useState("Software Engineer");
@@ -18,8 +29,10 @@ function App() {
   const loadJobs = async () => {
     setLoading(true);
     try {
-      const jobs = await getJobs(skill);
-      setJobs(jobs || []);
+      setJobs(await getJobs({ skill, q: query, location }));
+    } catch (err) {
+      console.error(err);
+      setScrapeMsg("Could not load jobs: " + err.message);
     } finally {
       setLoading(false);
     }
@@ -27,17 +40,16 @@ function App() {
 
   const handleScrape = async (e) => {
     e.preventDefault();
-    setScrapeMsg("Starting scrape...");
+    setScrapeMsg("Checking company job feeds...");
     setLoading(true);
     try {
-      await fetchJobs(query, location);
-      setScrapeMsg("Scrape complete! Loading jobs...");
+      const result = await fetchJobs(query, location);
+      setScrapeMsg(describeScrape(result));
       await loadJobs();
     } catch (err) {
       console.error(err);
       setScrapeMsg("Scrape failed: " + (err.message || err));
     } finally {
-      setScrapeMsg("");
       setLoading(false);
     }
   };
@@ -94,13 +106,19 @@ function App() {
             style={{ border: "1px solid #ccc", borderRadius: 8, padding: 16, width: 350, background: "#fafbfc" }}
           >
             <a
-              href={job.url || job.raw_url}
+              href={job.url || undefined}
               target="_blank"
               rel="noreferrer"
               style={{ fontWeight: "bold", fontSize: "1.1em", color: "#222" }}
             >
               {job.title || "No Title"}
             </a>
+
+            {job.is_mock && (
+              <div style={{ color: "#b00020", fontSize: "0.9em", fontWeight: "bold" }}>
+                Sample data, not a real job
+              </div>
+            )}
 
             <div style={{ margin: "8px 0" }}>
               <span>{job.company || "Unknown Company"}</span>
